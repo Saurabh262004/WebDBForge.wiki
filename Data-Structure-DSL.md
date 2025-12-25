@@ -51,7 +51,7 @@ A `Node` can represent either data itself of transformation of data.
 ```python
 {
   "__node__": "get",
-  "from": ReferenceKey,
+  "from": str, # reference key
   "access": list[str | int] | Node,
   "unwrapIfSingle": bool
 }
@@ -109,7 +109,7 @@ references = {
 ```python
 {
   "__node__": "create",
-  "method": MethodName,
+  "method": str, # one of the built-in methods
   "kwargs": dict[str, Any] | Node,
   "unwrapIfSingle": bool
 }
@@ -119,7 +119,7 @@ references = {
 
 | MethodName | Parameters | Description |
 |------------|------------|-------------|
-| range    | start: `int`, end: `int`, step: `int` | Returns a list from standard python range |
+| range      | start: `int`, end: `int`, step: `int` | Returns a list from standard python range |
 
 ## Example
 
@@ -135,4 +135,53 @@ references = {
 }
 
 # -> [0, 2, 4, 6, 8]
+```
+
+## 4. ListNode
+
+> This node takes in data from multiple sources and wraps them in a list.
+
+### Structure
+
+```python
+{
+  "__node__": "list",
+  "contents": list[Node, Any] | Node,
+  "unwrapChildren": bool,
+  "unwrapIfSingle": bool
+}
+```
+
+### Example
+
+```python
+{
+  "__node__": "list",
+  "contents": [
+    ["Some", "Example"],
+    ["Data"]
+  ]
+}
+
+# -> [["Some", "Example"], ["Data"]]
+
+{
+  "__node__": "list",
+  "contents": [
+    ["Some", "Example"],
+    ["Data"]
+  ],
+  "unwrapChildren": True
+}
+
+# -> ["Some", "Example", "Data"]
+
+{
+  "__node__": "list",
+  "contents": ["Some"],
+  "unwrapIfSingle": True
+}
+
+# -> "Some"
+
 ```
