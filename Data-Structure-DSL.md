@@ -226,3 +226,17 @@ references = {
   "id": 123
 }
 ```
+
+## 6. ZipNode
+
+> This node conbines data in parallel to create a set of `list` or `dict` with provided structure.
+
+### Structure
+
+```python
+{
+  "__node__": "zip",
+  "sources": dict[str, Node] | Node,
+  "build": dict[str] | str | Node
+}
+```
