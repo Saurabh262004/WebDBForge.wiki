@@ -115,7 +115,7 @@ references = {
 }
 ```
 
-### available methods:
+### Available Methods
 
 | MethodName | Parameters | Description |
 |------------|------------|-------------|
