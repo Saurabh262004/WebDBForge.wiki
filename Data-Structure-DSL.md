@@ -347,7 +347,7 @@ references = {
 
 {
   "__node__": "call",
-  "func": "mult",
+  "func": "mul",
   "argsType": "kwargs",
   "args": {
     "a": 10,
