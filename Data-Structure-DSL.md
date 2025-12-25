@@ -26,7 +26,7 @@ A `Node` can represent either data itself of transformation of data.
 
 ```python
 {
-  "__node__": "const",
+  "__node__": Literal["const"],
   "value": Any
 }
 ```
@@ -51,7 +51,7 @@ A `Node` can represent either data itself of transformation of data.
 
 ```python
 {
-  "__node__": "get",
+  "__node__": Literal["get"],
   "from": str, # reference key
   "access": list[str, int] | Node,
   "unwrapIfSingle": bool
@@ -112,7 +112,7 @@ references = {
 
 ```python
 {
-  "__node__": "create",
+  "__node__": Literal["create"],
   "method": str, # one of the built-in methods
   "kwargs": dict[str, Any] | Node,
   "unwrapIfSingle": bool
@@ -150,7 +150,7 @@ references = {
 
 ```python
 {
-  "__node__": "list",
+  "__node__": Literal["list"],
   "contents": list[Node, Any] | Node,
   "unwrapChildren": bool,
   "unwrapIfSingle": bool
@@ -202,7 +202,7 @@ references = {
 
 ```python
 {
-  "__node__": "dict",
+  "__node__": Literal["dict"],
   "keys": list[Node, str] | Node,
   "values": list[Node] | Node
 }
@@ -235,8 +235,127 @@ references = {
 
 ```python
 {
-  "__node__": "zip",
+  "__node__": Literal["zip"],
   "sources": dict[str, Node] | Node,
-  "build": dict[str] | str | Node
+  "build": dict[str] | list[str] | Node
 }
+```
+
+### Example
+```python
+references = {
+  "ref1": ["a1", "a2", "a3"],
+  "ref2": ["b1", "b2", "b3"],
+  "ref3": ["c1", "c2", "c3"]
+}
+
+{
+  "__node__": "zip",
+  "sources": {
+    "a": {
+      "__node__": "get",
+      "from": "ref1"
+    },
+    "b": {
+      "__node__": "get",
+      "from": "ref2"
+    },
+    "c": {
+      "__node__": "get",
+      "from": "ref3"
+    }
+  },
+  "build": [
+    "a",
+    "b",
+    "c"
+  ]
+}
+
+# Evaluation ->
+[
+  ["a1", "b1", "c1"],
+  ["a2", "b2", "c2"],
+  ["a3", "b3", "c3"]
+]
+
+{
+  "__node__": "zip",
+  "sources": {
+    "a": {
+      "__node__": "get",
+      "from": "ref1"
+    },
+    "b": {
+      "__node__": "get",
+      "from": "ref2"
+    },
+    "c": {
+      "__node__": "get",
+      "from": "ref3"
+    }
+  },
+  "build": {
+    "aPlace": "a",
+    "bPlace": "b",
+    "cPlace": "c"
+  }
+}
+
+# Evaluation ->
+[
+  {
+    "aPlace": "a1",
+    "bPlace": "b1",
+    "cPlace": "c1"
+  },
+  {
+    "aPlace": "a2",
+    "bPlace": "b2",
+    "cPlace": "c2"
+  },
+  {
+    "aPlace": "a3",
+    "bPlace": "b3",
+    "cPlace": "c3"
+  }
+]
+
+```
+
+7. CallNode
+
+> This is a node used to get a functions return value.
+
+### Structure
+
+```python
+{
+  "__node__": Literal["call"],
+  "func": str, # reference key for a function
+  "argsType": Literal["positional"] | Literal["kwargs"],
+  "args": dict[str, Any] | list[Any] | Node,
+  "unwrapIfSingle": bool
+}
+```
+
+### Example
+```python
+references = {
+  "mul": lambda a, b: a * b
+}
+
+{
+  "__node__": "call",
+  "func": "mult",
+  "argsType": "kwargs",
+  "args": {
+    "a": 10,
+    "b": 5
+  }
+}
+
+# Evaluation ->
+50
+
 ```
