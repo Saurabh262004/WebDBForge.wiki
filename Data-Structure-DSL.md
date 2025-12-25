@@ -115,13 +115,13 @@ references = {
 }
 ```
 
-## available methods:
+### available methods:
 
 | MethodName | Parameters | Description |
 |------------|------------|-------------|
 | range      | start: `int`, end: `int`, step: `int` | Returns a list from standard python range |
 
-## Example
+### Example
 
 ```python
 {
