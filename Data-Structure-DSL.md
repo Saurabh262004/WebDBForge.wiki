@@ -36,10 +36,11 @@ A `Node` can represent either data itself of transformation of data.
 ```python
 {
   "__node__": "const",
-  "value": "some data"
+  "value": "Some Data"
 }
 
-# -> "some data"
+# evaluation ->
+"Some Data"
 ```
 
 ## 2. `GetNode`
@@ -76,7 +77,8 @@ references = {
   "from": "ref1"
 }
 
-# -> 21
+# evaluation ->
+21
 
 {
   "__node__": "get",
@@ -84,7 +86,8 @@ references = {
   "access": [3, "a"]
 }
 
-# -> 1
+# evaluation ->
+1
 
 {
   "__node__": "get",
@@ -96,7 +99,8 @@ references = {
   "unwrapIfSingle": True
 }
 
-# -> 7
+# evaluation ->
+7
 
 ```
 
@@ -134,7 +138,8 @@ references = {
   }
 }
 
-# -> [0, 2, 4, 6, 8]
+# evaluation ->
+[0, 2, 4, 6, 8]
 ```
 
 ## 4. ListNode
@@ -163,7 +168,8 @@ references = {
   ]
 }
 
-# -> [["Some", "Example"], ["Data"]]
+# evaluation ->
+[["Some", "Example"], ["Data"]]
 
 {
   "__node__": "list",
@@ -174,7 +180,8 @@ references = {
   "unwrapChildren": True
 }
 
-# -> ["Some", "Example", "Data"]
+# evaluation ->
+["Some", "Example", "Data"]
 
 {
   "__node__": "list",
@@ -182,6 +189,40 @@ references = {
   "unwrapIfSingle": True
 }
 
-# -> "Some"
+# evaluation ->
+"Some"
 
+```
+
+## 5. DictNode
+
+> This node can resolve nested nodes in given keys and values fields to build a dict element
+
+### Structure
+
+```python
+{
+  "__node__": "dict",
+  "keys": list[Node, str] | Node,
+  "values": list[Node] | Node
+}
+```
+
+### Example
+
+```python
+{
+  "__node__": "dict",
+  "keys": ["name", "id"],
+  "values": {
+    "__node__": "list",
+    "contents": ["Someone", 123]
+  }
+}
+
+# evaluation ->
+{
+  "name": "Someone",
+  "id": 123
+}
 ```
