@@ -53,7 +53,7 @@ A `Node` can represent either data itself of transformation of data.
 {
   "__node__": "get",
   "from": str, # reference key
-  "access": list[str | int] | Node,
+  "access": list[str, int] | Node,
   "unwrapIfSingle": bool
 }
 ```
