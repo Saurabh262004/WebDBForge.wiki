@@ -1,7 +1,7 @@
 # This is a reference page for the Data Structure DSL
 
 The core concept of this DSL is working with `Nodes` to create, retrieve or restructure data.  
-A `Node` can represent either data itself of transformation of data.  
+A `Node` can represent either data itself or transformation of data.  
 
 ## Node Types
 
