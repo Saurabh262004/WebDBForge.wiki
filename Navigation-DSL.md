@@ -23,4 +23,6 @@ This DSL is mainly used for navigation in `BeautifulSoup` / `Tag` objects from `
 | select | `list[int]` | Defines which items to return from a result if the result is a list. |
 | exclude | `list[int]` | Defined which items to exclude from a result. If select is defined, exclude is applied to the selected items. |
 | unwrap | `Literal['shallow', 'recursive']` | Unwraps result if defined, once if set to 'shallow', multiple times until only one items remains if set to 'recursive'. |
-| then | `n-d list[Nav] \| Nav` | Contains a Nav or an N dimensional list of Navs that perform operations on the result of the parent nav. |
+| then | `list[Then] \| Nav` | Contains a Nav or an N dimensional list of Navs that perform operations on the result of the parent nav. |
+
+
