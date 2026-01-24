@@ -384,11 +384,8 @@ references = {
 {
   "__node__": "call",
   "func": "mul",
-  "argsType": "kwargs",
-  "args": {
-    "a": 10,
-    "b": 5
-  }
+  "args": [10],
+  "kwargs": { "b": 5 }
 }
 
 # Evaluation ->
