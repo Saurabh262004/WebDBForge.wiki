@@ -12,6 +12,8 @@ A `Node` can represent either data itself or a transformation of data.
 |CreateNode| Creates data via provided in-built methods. |
 |ListNode  | Wraps provided data from multiple sources in a `list`. |
 |DictNode  | Creates a `dict` with provided keys and values. |
+|FunNode   | Can be evaluated to a node or a function call. |
+|MapNode   | Maps a provided `FunNode` to given sources. |
 |ZipNode   | Combines data in parallel to create `lists` or `dicts` with the provided build. |
 |CallNode  | Retrieves data from return value of a function provided in references. |
 
@@ -227,7 +229,41 @@ references = {
 }
 ```
 
-## 6. ZipNode
+## 6. FunNode
+
+> This node is Evaluated to another Node type or a function call.  
+> If it's evaluated as a Node, it then further evaluates the resulting node and returns it.  
+> If it's evaluated as a function call, it returns the result of the function call.
+
+### Structure
+
+```python
+{
+  "__node__": Literal["fun"],
+  "__type__": Literal[NodeType],
+  "__source__": Any | Node,
+  "fun": str, # reference key,
+  "args": list[Any] | Node,
+  "kwargs": dict[str, Any] | Node,
+  ...
+}
+```
+
+## 7. MapNode
+
+> This node maps a `FunNode` to all the provided Sources.
+
+### Structure
+
+```python
+{
+  "__node__": Literal["map"],
+  "sources": list[Any | Node] | Node,
+  "fun": FunNode
+}
+```
+
+## 8. ZipNode
 
 > This node conbines data in parallel to create a set of `list` or `dict` with provided structure.
 
@@ -323,7 +359,7 @@ references = {
 
 ```
 
-## 7. CallNode
+## 9. CallNode
 
 > This is a node used to get a functions return value.
 
